@@ -23,7 +23,7 @@ for (const b of bodies) {
   b.kind = new Map();
   for (const [kind, ids] of Object.entries(b.groups)) for (const id of ids) b.kind.set(id, kind);
 }
-const COLOUR = { own: '#ffffff', via: '#6fdcb0', no: '#ff9a4d', out: '#c3adff' };
+const COLOUR = { own: '#5fd0ff', via: '#6fdcb0', no: '#ff9a4d', out: '#c3adff' };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const open = c => { location.href = `./${c.slug}/`; };
 
@@ -87,6 +87,8 @@ function drawBodies(fill, line) {
   const colour = key => (country && key === country.key ? '#5fd0ff' : COLOUR[body?.kind.get(key)] || '#8e9cab');
   for (const f of land) fill(f, colour(keyOf(f)));
   line(borders, OCEAN, 0.8);
+  const over = country && land.find(f => keyOf(f) === country.key);
+  if (over) line(over, '#0a1f3d', 2);
   for (const [id, at] of small) {
     if (geoDistance(at, centre) > 1.5) continue;
     const [x, y] = projection(at), lit = colour(id) !== '#8e9cab';
@@ -257,7 +259,7 @@ function update() {
     }
   } else if (body) status.textContent = body.split
     ? `${body.name}: ${body.total} member countries, colored by where each one stands.`
-    : `${body.name}: ${body.total} member countries in white.${body.note ? ' ' + body.note : ''}`;
+    : `${body.name}: ${body.total} member countries highlighted.${body.note ? ' ' + body.note : ''}`;
   else status.textContent = 'Point to a body to see its members, or to a country to see its bodies.';
   // Colour key and disclaimer, for bodies where membership alone would mislead.
   const shown = showBodies && !country && body?.split ? body : null;

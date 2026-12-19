@@ -81,7 +81,7 @@ main .block+.block::before,.online+.add::before,.block+.add::before{content:"";p
 .blist b{font-size:1.12rem;line-height:1.25}
 .blist span{text-align:right;line-height:1.25}
 .blist button.over,.blist button[aria-expanded=true]{background:var(--ink);color:var(--paper)}
-.blist button[data-lit=own]{background:var(--paper);color:var(--ink)}
+.blist button[data-lit=own]{background:#5fd0ff;color:var(--ink)}
 .blist button[data-lit=via]{background:#6fdcb0;color:var(--ink)}
 .blist button[data-lit=no]{background:#ff9a4d;color:var(--ink)}
 .blist button[data-lit=out]{background:#c3adff;color:var(--ink)}
@@ -92,7 +92,7 @@ main .block+.block::before,.online+.add::before,.block+.add::before{content:"";p
 .key ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.35rem 1.25rem;line-height:1.3}
 .key li{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start}
 .key i{width:1.1rem;height:1.1rem;border:1px solid var(--ink)}
-.key i[data-kind=own]{background:#fff}.key i[data-kind=via]{background:#6fdcb0}.key i[data-kind=no]{background:#ff9a4d}
+.key i[data-kind=own]{background:#5fd0ff}.key i[data-kind=via]{background:#6fdcb0}.key i[data-kind=no]{background:#ff9a4d}
 .key i[data-kind=out]{background:#c3adff}
 .key p{margin-top:.75rem;font-size:1rem;line-height:1.4}
 .detail details p+p{margin-top:.5rem}
