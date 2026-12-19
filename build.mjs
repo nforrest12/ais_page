@@ -86,7 +86,7 @@ const home = page({
 <script src="./globe.js" defer></script>`,
   body: `
 <div class="hero">
-  <header class="top wrap"><a class="brand" href="./">${esc(site.name)}</a><p>Independent, not affiliated with the UN</p></header>
+  <header class="top wrap"><a class="brand" href="./">${esc(site.name)}</a><p>A collaborative project for international organization</p></header>
   <main id="main" class="hero-grid wrap">
     <div class="pitch">
       <h1>Find AI safety groups in your country</h1>
