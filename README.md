@@ -40,3 +40,5 @@ To remove a country, delete its file. After checking the links, update `checked`
 ## Edit the international bodies
 
 They are in `data/bodies.json`. To change who belongs to a body, edit `members` (country names as the map spells them) and update `count` to match. The build stops if a name isn't recognized or the count is off. The UN list is worked out in `members.mjs`.
+
+When membership alone would mislead, add `split` to sort countries by where they really stand, each with its own color: `own` (full member or signatory), `via` (through the EU), `no` (member that has not signed) and `out` (signed or follows, but not a member). `note` is the disclaimer shown under the color key. The Council of Europe entry uses all four.

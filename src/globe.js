@@ -18,7 +18,12 @@ const sphere = { type: 'Sphere' };
 const projection = geoOrthographic().clipAngle(90).precision(0.4);
 const path = geoPath(projection, ctx);
 const { bodies, small, names } = JSON.parse(document.getElementById('bodies').textContent);
-for (const b of bodies) b.set = new Set(b.ids);
+// own: full member or signatory. via: through the EU. no: member that has not signed. out: signed, but not a member.
+for (const b of bodies) {
+  b.kind = new Map();
+  for (const [kind, ids] of Object.entries(b.groups)) for (const id of ids) b.kind.set(id, kind);
+}
+const COLOUR = { own: '#ffffff', via: '#6fdcb0', no: '#ff9a4d', out: '#c3adff' };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const open = c => { location.href = `./${c.slug}/`; };
 
@@ -79,7 +84,7 @@ function draw() {
 function drawBodies(fill, line) {
   for (const p of pins) p.a.hidden = true;
   const body = overBody || openBody, country = overCountry || picked;
-  const colour = key => (country && key === country.key ? '#5fd0ff' : body?.set.has(key) ? '#ffffff' : '#8e9cab');
+  const colour = key => (country && key === country.key ? '#5fd0ff' : COLOUR[body?.kind.get(key)] || '#8e9cab');
   for (const f of land) fill(f, colour(keyOf(f)));
   line(borders, OCEAN, 0.8);
   for (const [id, at] of small) {
@@ -197,6 +202,7 @@ const rows = [...document.querySelectorAll('.blist button')].map((el, i) => ({ e
 const tag = document.createElement('div');
 tag.className = 'tag'; tag.hidden = true;
 pinLayer.append(tag);
+const key = root.querySelector('.key');
 const OTHER = {
   '275': 'Palestine is a UN observer state, not a member of any of these bodies.',
   '304': 'Greenland is part of the Kingdom of Denmark, so it isn’t listed separately.',
@@ -229,16 +235,19 @@ function pointAtCountry(c) {
 
 function update() {
   const country = overCountry || picked, body = overBody || openBody;
-  const mine = country ? bodies.filter(b => b.set.has(country.key)) : [];
+  const mine = country ? bodies.filter(b => b.kind.has(country.key)) : [];
   for (const { el, body: b } of rows) {
-    el.classList.toggle('lit', mine.includes(b));
+    el.dataset.lit = country ? b.kind.get(country.key) || '' : '';
     el.classList.toggle('over', b === overBody);
     el.setAttribute('aria-expanded', b === openBody);
     el.nextElementSibling.hidden = b !== openBody;
   }
   if (!showBodies) status.textContent = 'Drag to turn. Choose a yellow country to open its page.';
   else if (country) {
-    status.textContent = mine.length ? `${country.name}: ${mine.map(b => b.short).join(', ')}.`
+    status.textContent = mine.length ? `${country.name}: ${mine.map(b => {
+      const how = b.split?.[b.kind.get(country.key)]?.brief;
+      return how ? `${b.short} (${how})` : b.short;
+    }).join(', ')}.`
       : OTHER[country.key] || `${country.name} isn’t a member of any of these bodies.`;
     const page = byMapId.get(country.key);
     if (page && picked && !overCountry) {
@@ -246,8 +255,22 @@ function update() {
       a.href = `./${page.slug}/`; a.textContent = `Open the ${page.name} page`;
       status.append(' ', a);
     }
-  } else if (body) status.textContent = `${body.name}: ${body.ids.length} member countries in white.${body.note ? ' ' + body.note : ''}`;
+  } else if (body) status.textContent = body.split
+    ? `${body.name}: ${body.total} member countries, colored by where each one stands.`
+    : `${body.name}: ${body.total} member countries in white.${body.note ? ' ' + body.note : ''}`;
   else status.textContent = 'Point to a body to see its members, or to a country to see its bodies.';
+  // Colour key and disclaimer, for bodies where membership alone would mislead.
+  const shown = showBodies && !country && body?.split ? body : null;
+  key.hidden = !shown;
+  if (shown) {
+    key.firstElementChild.replaceChildren(...Object.entries(shown.split).map(([kind, g]) => {
+      const li = document.createElement('li'), swatch = document.createElement('i');
+      swatch.dataset.kind = kind;
+      li.append(swatch, `${g.label} (${shown.groups[kind].length})`);
+      return li;
+    }));
+    key.lastElementChild.textContent = shown.note;
+  }
   redraw();
 }
 

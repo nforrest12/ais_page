@@ -29,10 +29,26 @@ export function resolveMembers(bodies) {
   nameOf.set('798', 'Tuvalu'); small.push(['798', [179.2, -8.52]]);
 
   const idOf = new Map([...nameOf].map(([id, name]) => [name, id]));
+  const eu = bodies.find(b => b.id === 'eu').members;
   for (const b of bodies) {
     b.ids = b.id === 'un' ? [...nameOf.keys()].filter(id => !NOT_UN.has(id))
       : b.members.map(n => idOf.get(n) || (() => { throw new Error(`${b.name}: "${n}" is not a country name on the map`); })());
     if (new Set(b.ids).size !== b.count) throw new Error(`${b.name} should have ${b.count} members but the list has ${new Set(b.ids).size}`);
+    // "split" sorts countries by their real status: own, via (through the EU), no (member, not signed), out (signed, not a member).
+    b.groups = {};
+    const find = n => idOf.get(n) || (() => { throw new Error(`${b.name}: "${n}" is not a country name on the map`); })();
+    for (const [kind, g] of Object.entries(b.split || {})) if (kind !== 'own')
+      b.groups[kind] = (g.countries === 'EU' ? eu : g.countries).map(find);
+    if (b.split) {
+      const { via = [], no = [], out = [] } = b.groups;
+      const direct = b.ids.filter(id => !no.includes(id) && !(b.id === 'coe' && via.includes(id)));
+      b.groups = { own: direct, ...b.groups };
+      if (b.id === 'network') b.groups.via = via.filter(id => !direct.includes(id));
+      if (no.some(id => !b.ids.includes(id))) throw new Error(`${b.name}: "no" lists a country that is not a member`);
+      if (out.some(id => b.ids.includes(id))) throw new Error(`${b.name}: "out" lists a country that is a member`);
+      for (const [kind, g] of Object.entries(b.split)) if (b.groups[kind].length !== g.count)
+        throw new Error(`${b.name}: "${kind}" should have ${g.count} countries but has ${b.groups[kind].length}`);
+    } else b.groups = { own: b.ids };
     b.names = b.ids.map(id => nameOf.get(id)).sort((x, y) => x.localeCompare(y));
   }
   return { small, nameOf };

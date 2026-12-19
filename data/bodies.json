@@ -32,7 +32,9 @@
     "members": ["Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden", "Albania", "Andorra", "Armenia", "Azerbaijan", "Bosnia and Herzegovina", "Georgia", "Iceland", "Liechtenstein", "Moldova", "Monaco", "Montenegro", "North Macedonia", "Norway", "San Marino", "Serbia", "Switzerland", "Türkiye", "Ukraine", "United Kingdom"],
     "position": "Wants AI held to human rights, democracy and the rule of law through a binding treaty.",
     "latest": "The treaty has two of the five ratifications it needs: the EU and Bosnia and Herzegovina.",
-    "sources": [["Council of Europe", "https://www.coe.int/en/web/artificial-intelligence/-/bosnia-and-herzegovina-signs-the-council-of-europe-s-framework-convention-on-artificial-intelligence"], ["Ratification tracker", "https://ethics.imagefirm.ai/governance/international/"]]
+    "sources": [["Council of Europe", "https://www.coe.int/en/web/artificial-intelligence/-/bosnia-and-herzegovina-signs-the-council-of-europe-s-framework-convention-on-artificial-intelligence"], ["Ratification tracker", "https://ethics.imagefirm.ai/governance/international/"], ["EU decision", "https://eur-lex.europa.eu/eli/dec/2026/1080/oj/eng"]],
+    "split": {"own": {"label": "Signed the AI treaty", "count": 15}, "via": {"label": "Covered by the EU’s ratification", "brief": "AI treaty through the EU", "countries": "EU", "count": 27}, "no": {"label": "Member, has not signed", "brief": "has not signed the AI treaty", "countries": ["Azerbaijan", "Monaco", "Serbia", "Türkiye"], "count": 4}, "out": {"label": "Signed, but not a member", "brief": "signed the AI treaty, not a member", "countries": ["Canada", "Israel", "Japan", "United States", "Uruguay"], "count": 5}},
+    "note": "Being a member does not mean a country has signed the AI treaty. EU countries don’t sign it themselves, because the EU joins on their behalf. The treaty is not yet in force. Status as of November 2026."
   },
   {
     "id": "g7",
@@ -55,8 +57,10 @@
     "view": [-5, 45],
     "members": ["Australia", "Austria", "Belgium", "Canada", "Chile", "Colombia", "Costa Rica", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Israel", "Italy", "Japan", "South Korea", "Latvia", "Lithuania", "Luxembourg", "Mexico", "Netherlands", "New Zealand", "Norway", "Poland", "Portugal", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Türkiye", "United Kingdom", "United States"],
     "position": "Sets principles for trustworthy AI, including that systems stay safe and secure throughout their life.",
-    "latest": "49 adherents as of April 2026, including some non-members.",
-    "sources": [["OECD", "https://www.oecd.org/en/topics/ai-principles.html"], ["White & Case", "https://www.jdsupra.com/legalnews/ai-watch-global-regulatory-tracker-oecd-2883883/"]]
+    "latest": "49 adherents as of April 2026: the 38 members, ten other countries and the EU.",
+    "sources": [["OECD", "https://www.oecd.org/en/topics/ai-principles.html"], ["White & Case", "https://www.jdsupra.com/legalnews/ai-watch-global-regulatory-tracker-oecd-2883883/"]],
+    "split": {"own": {"label": "OECD member", "count": 38}, "out": {"label": "Follows the AI principles, but not a member", "brief": "follows its AI principles, not a member", "countries": ["Argentina", "Brazil", "Egypt", "Malta", "Peru", "Romania", "Saudi Arabia", "Singapore", "Ukraine", "Uruguay"], "count": 10}},
+    "note": "The AI principles are voluntary and carry no legal force. The EU also follows them. Status as of April 2026."
   },
   {
     "id": "asean",
@@ -76,11 +80,12 @@
     "short": "AI safety institutes’ network",
     "status": "Technical network",
     "count": 9,
-    "note": "The EU is also a member.",
+    "note": "The EU has its own seat. France is the only EU country that also has one.",
     "members": ["Australia", "Canada", "France", "Japan", "Kenya", "Singapore", "South Korea", "United Kingdom", "United States"],
     "position": "Develops shared methods for testing advanced AI. Now formally the International Network for Advanced AI Measurement, Evaluation and Science.",
     "latest": "Published shared testing practices in February 2026 and met in Seoul later in the year.",
-    "sources": [["NIST", "https://www.nist.gov/news-events/news/2026/02/international-network-advanced-ai-measurement-evaluation-and-science"], ["UK AISI", "https://www.aisi.gov.uk/blog/international-evaluation-best-practice-and-open-questions-in-ai-measurement"]]
+    "sources": [["NIST", "https://www.nist.gov/news-events/news/2026/02/international-network-advanced-ai-measurement-evaluation-and-science"], ["UK AISI", "https://www.aisi.gov.uk/blog/international-evaluation-best-practice-and-open-questions-in-ai-measurement"]],
+    "split": {"own": {"label": "Has its own seat", "count": 9}, "via": {"label": "Represented through the EU", "brief": "through the EU", "countries": "EU", "count": 26}}
   },
   {
     "id": "waico",

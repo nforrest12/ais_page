@@ -64,11 +64,15 @@ const addBox = (heading, title) => `
   </div>
 </section>`;
 
+const byName = ids => ids.map(id => nameOf.get(id)).sort((x, y) => x.localeCompare(y)).map(esc).join(', ');
+const memberList = b => `<details><summary>${b.ids.length} ${b.split ? 'members, and where each country stands' : 'member countries'}</summary>${b.split
+  ? Object.entries(b.split).map(([kind, g]) => `<p><b>${esc(g.label)} (${g.count}):</b> ${byName(b.groups[kind])}.</p>`).join('') : `<p>${byName(b.ids)}.</p>`}</details>`;
 const bodyPanel = `<div id="p-bodies" hidden>
         <ul class="blist">
           ${bodies.map(b => `<li><button type="button" aria-expanded="false" data-id="${b.id}"><b>${esc(b.name)}</b><span>${esc(b.status)}</span></button>
             <div class="detail" hidden><p>${esc(b.position)}</p><p>${esc(b.latest)}</p>
-            <details><summary>${b.ids.length} member countries</summary><p>${b.names.map(esc).join(', ')}.${b.note ? ' ' + esc(b.note) : ''}</p></details>
+            ${memberList(b)}${b.note ? `
+            <p class="note">${esc(b.note)}</p>` : ''}
             <p class="links">${b.sources.map(([label, u]) => `<a class="src" href="${url(u)}" rel="noopener">${esc(label)}</a>`).join(' ')}</p></div></li>`).join('\n          ')}
         </ul>
       </div>`;
@@ -78,7 +82,7 @@ const home = page({
   description: 'Find public group chats and organizations for people interested in AI safety, organized by country.',
   root: './', path: '',
   script: `<script type="application/json" id="countries">${JSON.stringify(countries.map(c => ({ slug: c.slug, name: c.name, mapId: c.mapId, pin: c.pin }))).replace(/</g, '\\u003c')}</script>
-<script type="application/json" id="bodies">${JSON.stringify({ bodies: bodies.map(b => ({ id: b.id, name: b.name, short: b.short, view: b.view, ids: b.ids, note: b.note })), small, names: Object.fromEntries(nameOf) }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="bodies">${JSON.stringify({ bodies: bodies.map(b => ({ id: b.id, name: b.name, short: b.short, view: b.view, total: b.ids.length, groups: b.groups, split: b.split && Object.fromEntries(Object.entries(b.split).map(([k, g]) => [k, { label: g.label, brief: g.brief }])), note: b.note })), small, names: Object.fromEntries(nameOf) }).replace(/</g, '\\u003c')}</script>
 <script src="./globe.js" defer></script>`,
   body: `
 <div class="hero">
@@ -107,6 +111,7 @@ const home = page({
           <button type="button" data-turn="40" aria-label="Turn globe east"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
         </div>
       </div>
+      <div class="key" hidden><ul></ul><p></p></div>
     </div>
   </main>
 </div>
