@@ -36,3 +36,7 @@ Each country is one file in `data/countries/`. Copy an existing file and change 
 Very small countries, such as Singapore, have no shape on this map but still get a pin.
 
 To remove a country, delete its file. After checking the links, update `checked` in `data/site.json`.
+
+## Edit the international bodies
+
+They are in `data/bodies.json`. To change who belongs to a body, edit `members` (country names as the map spells them) and update `count` to match. The build stops if a name isn't recognized or the count is off. The UN list is worked out in `members.mjs`.

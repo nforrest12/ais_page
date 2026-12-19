@@ -17,11 +17,12 @@ const grid = geoGraticule10();
 const sphere = { type: 'Sphere' };
 const projection = geoOrthographic().clipAngle(90).precision(0.4);
 const path = geoPath(projection, ctx);
+const { bodies, small, names } = JSON.parse(document.getElementById('bodies').textContent);
+for (const b of bodies) b.set = new Set(b.ids);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const open = c => { location.href = `./${c.slug}/`; };
 
 let size = 0, active = null, frame = 0, moving = 0;
-let members = new Set();
 const START = [115, 22];
 let centre = still ? START : [-10, 24];
 
@@ -36,19 +37,24 @@ const pins = listed.map(c => {
   return { c, a, w: 0 };
 });
 
+// Which tab is open, and what is lit up in the international bodies tab.
+let showBodies = false, openBody = null, overBody = null, overCountry = null, picked = null;
+const OCEAN = '#0b3d6e';
+
 function draw() {
   frame = 0;
   projection.rotate([-centre[0], -centre[1]]);
   ctx.clearRect(0, 0, size, size);
   const fill = (shape, colour) => { ctx.beginPath(); path(shape); ctx.fillStyle = colour; ctx.fill(); };
   const line = (shape, colour, width) => { ctx.beginPath(); path(shape); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke(); };
-  fill(sphere, '#0b3d6e');
+  fill(sphere, OCEAN);
   line(grid, 'rgba(255,255,255,.16)', 1);
+  if (showBodies) return drawBodies(fill, line);
   for (const f of land) {
     const c = byMapId.get(f.id);
-    fill(f, c ? (c === active ? '#ffe89a' : '#ffcf33') : members.has(f.id) ? '#ffffff' : '#aeb8c2');
+    fill(f, c ? (c === active ? '#fff0b8' : '#ffcf33') : '#aeb8c2');
   }
-  line(borders, '#0b3d6e', 0.8);
+  line(borders, OCEAN, 0.8);
 
   // Labels: hide those on the far side, and drop a label (not its dot) if it would cover another.
   const taken = [];
@@ -62,11 +68,31 @@ function draw() {
     p.w ||= p.a.querySelector('span').offsetWidth;
     const left = x + p.w + 22 > size;
     const box = [left ? x - p.w - 16 : x - 8, y - 15, left ? x + 8 : x + p.w + 16, y + 15];
-    const clash = (members.size && p.c !== active) || taken.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+    const clash = taken.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
     p.a.classList.toggle('left', left);
     p.a.classList.toggle('bare', clash);
     p.a.classList.toggle('on', p.c === active);
     if (!clash) taken.push(box);
+  }
+}
+
+function drawBodies(fill, line) {
+  for (const p of pins) p.a.hidden = true;
+  const body = overBody || openBody, country = overCountry || picked;
+  const colour = key => (country && key === country.key ? '#5fd0ff' : body?.set.has(key) ? '#ffffff' : '#8e9cab');
+  for (const f of land) fill(f, colour(keyOf(f)));
+  line(borders, OCEAN, 0.8);
+  for (const [id, at] of small) {
+    if (geoDistance(at, centre) > 1.5) continue;
+    const [x, y] = projection(at), lit = colour(id) !== '#8e9cab';
+    ctx.beginPath(); ctx.arc(x, y, lit ? 4.5 : 2.5, 0, 7); ctx.fillStyle = colour(id); ctx.fill();
+    if (lit) { ctx.strokeStyle = OCEAN; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  tag.hidden = !country || geoDistance(country.at, centre) > 1.5;
+  if (!tag.hidden) {
+    const [x, y] = projection(country.at);
+    tag.textContent = country.name;
+    tag.style.transform = `translate(${Math.max(0, Math.min(size - tag.offsetWidth, x - tag.offsetWidth / 2))}px,${Math.max(0, y - 40)}px)`;
   }
 }
 const redraw = () => { frame ||= requestAnimationFrame(draw); };
@@ -104,6 +130,7 @@ function setActive(hovered) {
   redraw();
 }
 
+const keyOf = f => f.id || f.properties.name;
 function countryAt(e) {
   const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   if (Math.hypot(x - size / 2, y - size / 2) > size / 2) return null;
@@ -118,6 +145,7 @@ canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', e => {
+  if (!drag && showBodies) return pointAtCountry(e.pointerType === 'mouse' ? memberAt(e) : null);
   if (!drag) {
     const f = countryAt(e), c = f && byMapId.get(f.id);
     canvas.style.cursor = c ? 'pointer' : '';
@@ -135,6 +163,7 @@ canvas.addEventListener('pointerup', e => {
   const tap = drag && !drag.moved;
   drag = null; canvas.classList.remove('dragging');
   if (!tap) return;
+  if (showBodies) { picked = memberAt(e); overCountry = null; return update(); }
   const f = countryAt(e);
   if (!f) return;
   const c = byMapId.get(f.id);
@@ -142,7 +171,7 @@ canvas.addEventListener('pointerup', e => {
   status.textContent = `${f.properties.name} doesn’t have a page yet. Try the online groups below.`;
 });
 canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('dragging'); });
-canvas.addEventListener('pointerleave', () => { if (!drag) setActive(null); });
+canvas.addEventListener('pointerleave', () => { if (!drag) { setActive(null); pointAtCountry(null); } });
 
 for (const b of root.querySelectorAll('[data-turn]'))
   b.addEventListener('click', () => turnTo([centre[0] + Number(b.dataset.turn), centre[1]], 450));
@@ -161,24 +190,94 @@ document.fonts?.ready.then(() => { for (const p of pins) p.w = 0; redraw(); });
 resize();
 if (!still) turnTo(START, 2600);
 
-// Switch between countries and international bodies
+
+// International bodies: point at a body to light its members, or at a country to light its bodies.
 const tabs = [...document.querySelectorAll('.tabs button')];
-const panels = document.querySelectorAll('[role=tabpanel]');
-const bodyButtons = [...document.querySelectorAll('.blist button')];
-function openBody(b) {
-  for (const x of bodyButtons) {
-    const on = x === b;
-    x.setAttribute('aria-expanded', on);
-    x.nextElementSibling.hidden = !on;
+const rows = [...document.querySelectorAll('.blist button')].map((el, i) => ({ el, body: bodies[i] }));
+const tag = document.createElement('div');
+tag.className = 'tag'; tag.hidden = true;
+pinLayer.append(tag);
+const OTHER = {
+  '275': 'Palestine is a UN observer state, not a member of any of these bodies.',
+  '304': 'Greenland is part of the Kingdom of Denmark, so it isn’t listed separately.',
+  '630': 'Puerto Rico is a US territory, so it isn’t listed separately.',
+  '540': 'New Caledonia is a French territory, so it isn’t listed separately.',
+  '238': 'The Falkland Islands are a UK territory, so they aren’t listed separately.',
+  '260': 'These islands are a French territory, so they aren’t listed separately.',
+  '010': 'Antarctica has no government and belongs to none of these bodies.'
+};
+
+function memberAt(e) {
+  const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const reach = e.pointerType === 'mouse' ? 7 : 14;
+  let best = null, near = reach;
+  for (const [id, at] of small) {
+    if (geoDistance(at, centre) > 1.5) continue;
+    const [px, py] = projection(at), d = Math.hypot(px - x, py - y);
+    if (d < near) { near = d; best = { key: id, name: names[id], at }; }
   }
-  members = new Set(b?.dataset.members ? b.dataset.members.split(',') : []);
-  if (b?.dataset.view) turnTo(b.dataset.view.split(',').map(Number));
-  status.textContent = members.size ? `Members of the ${b.querySelector('b').textContent} are in white. Yellow countries have a page.` : 'Drag to turn. Choose a yellow country to open its page.';
+  if (best) return best;
+  const f = countryAt(e);
+  return f ? { key: keyOf(f), name: names[f.id] || f.properties.name, at: projection.invert([x, y]) } : null;
+}
+
+function pointAtCountry(c) {
+  if (c?.key === overCountry?.key) return;
+  overCountry = c;
+  update();
+}
+
+function update() {
+  const country = overCountry || picked, body = overBody || openBody;
+  const mine = country ? bodies.filter(b => b.set.has(country.key)) : [];
+  for (const { el, body: b } of rows) {
+    el.classList.toggle('lit', mine.includes(b));
+    el.classList.toggle('over', b === overBody);
+    el.setAttribute('aria-expanded', b === openBody);
+    el.nextElementSibling.hidden = b !== openBody;
+  }
+  if (!showBodies) status.textContent = 'Drag to turn. Choose a yellow country to open its page.';
+  else if (country) {
+    status.textContent = mine.length ? `${country.name}: ${mine.map(b => b.short).join(', ')}.`
+      : OTHER[country.key] || `${country.name} isn’t a member of any of these bodies.`;
+    const page = byMapId.get(country.key);
+    if (page && picked && !overCountry) {
+      const a = document.createElement('a');
+      a.href = `./${page.slug}/`; a.textContent = `Open the ${page.name} page`;
+      status.append(' ', a);
+    }
+  } else if (body) status.textContent = `${body.name}: ${body.ids.length} member countries in white.${body.note ? ' ' + body.note : ''}`;
+  else status.textContent = 'Point to a body to see its members, or to a country to see its bodies.';
   redraw();
 }
+
+let wait = 0;
+function pointAtBody(b) {
+  clearTimeout(wait);
+  overBody = b;
+  if (b) picked = null;
+  if (b?.view) wait = setTimeout(() => turnTo(b.view), 160);
+  update();
+}
+for (const { el, body } of rows) {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pointAtBody(body); });
+  el.addEventListener('pointerleave', () => pointAtBody(null));
+  el.addEventListener('focus', () => { if (el.matches(':focus-visible')) pointAtBody(body); });
+  el.addEventListener('blur', () => pointAtBody(null));
+  el.addEventListener('click', () => {
+    openBody = openBody === body ? null : body;
+    picked = null;
+    if (openBody?.view) turnTo(openBody.view);
+    update();
+  });
+}
 for (const t of tabs) t.addEventListener('click', () => {
-  for (const x of tabs) x.setAttribute('aria-selected', x === t);
-  for (const p of panels) p.hidden = p.id !== t.getAttribute('aria-controls');
-  openBody(t.dataset.bodies ? bodyButtons[1] : null);
+  showBodies = t.dataset.panel === 'p-bodies';
+  for (const x of tabs) {
+    x.setAttribute('aria-pressed', x === t);
+    document.getElementById(x.dataset.panel).hidden = x !== t;
+  }
+  openBody = overBody = overCountry = picked = null;
+  tag.hidden = true; canvas.style.cursor = '';
+  update();
 });
-for (const b of bodyButtons) b.addEventListener('click', () => openBody(b.getAttribute('aria-expanded') === 'true' ? null : b));
