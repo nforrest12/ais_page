@@ -1,0 +1,30 @@
+{
+  "slug": "united-states",
+  "name": "United States", "the": true,
+  "native": "",
+  "lang": "en",
+  "mapId": "840",
+  "pin": [-98,39.5],
+  "intro": "Campus groups and national campaigns, with state laws moving ahead of Congress.",
+  "groups": [
+    {"name":"PauseAI US","place":"Nationwide","kind":"Campaign","about":"Local chapters that meet lawmakers and organize events. You can also apply to start a group in your city.","links":[{"label":"Website","url":"https://www.pauseai-us.org/"},{"label":"Lead a local group","url":"https://www.pauseai-us.org/local-group-leader/"}]},
+    {"name":"MIT AI Alignment (MAIA)","place":"Cambridge, MA","kind":"Student community","about":"Fellowships, workshops and research. Membership is open to applicants from outside MIT.","links":[{"label":"Get involved","url":"https://mitaialignment.org/getinvolved/"}]},
+    {"name":"AI Safety Team (AIST)","place":"Cambridge, MA","kind":"Student community","about":"Technical and policy researchers at Harvard. Runs introductory fellowships and workshops.","links":[{"label":"Website","url":"https://aisafetyteam.org/"}]},
+    {"name":"Wisconsin AI Safety Initiative (WAISI)","place":"Madison, WI","kind":"Student community","about":"Fellowships, reading groups, research and outreach at the University of Wisconsin.","links":[{"label":"Website","url":"https://waisi.org/"}]}
+  ],
+  "policy": [
+    {"text":"A December 2025 executive order set up a Justice Department task force to challenge state AI laws in court.","source":"TNW","url":"https://thenextweb.com/news/trump-ai-national-standard-preempt-state-regulation"},
+    {"text":"The White House asked Congress in March 2026 to override many state AI laws. In late November, key Democratic negotiators still opposed that or wanted room for stronger state rules.","source":"Bloomberg Government","url":"https://news.bgov.com/artificial-intelligence/democrats-push-to-shield-state-ai-rules-turning-tables-on-gop"},
+    {"text":"California’s frontier AI law, SB 53, has applied since 1 January 2026. New York’s RAISE Act starts on 1 January 2027.","source":"Baker McKenzie","url":"https://www.bakermckenzie.com/en/insight/publications/2026/11/united-states-emerging-frontier-ai-safety-requirements"}
+  ],
+  "compute": [
+    {"text":"The United States used nearly 40% of the world’s data-center electricity in 2025.","source":"Crypto Briefing, citing the Energy Institute","url":"https://cryptobriefing.com/us-data-center-power-demand-surge/"},
+    {"text":"Epoch AI tracks 86 large AI data centers with satellite images, power and chip estimates.","source":"Epoch AI","url":"https://epoch.ai/latest/scaling-ai-data-centers-research"},
+    {"text":"Export rules in force since 19 November 2026 cover advanced chips in data centers that serve Chinese companies.","source":"Techi","url":"https://www.techi.com/us-chip-export-rule-takes-effect-nvidia-halts-h200-china-sales/"}
+  ],
+  "diplomacy": [
+    {"text":"The US signed the non-binding New Delhi Declaration in February 2026, while its delegation head said it rejects global governance of AI.","source":"Khaleej Times","url":"https://www.khaleejtimes.com/business/tech/ai-impact-summit-secure-trustworthy-tech"},
+    {"text":"Washington and Beijing agreed in September 2026 on a channel for AI incidents.","source":"AP via PBS","url":"https://www.pbs.org/newshour/world/china-and-u-s-agree-to-establish-ai-safety-channel-and-continue-trade-and-military-talks"},
+    {"text":"The federal testing center, CAISI, has agreements with Google DeepMind, Microsoft and xAI to evaluate frontier models.","source":"NIST","url":"https://www.nist.gov/node/1911491"}
+  ]
+}

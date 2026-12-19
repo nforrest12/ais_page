@@ -1,0 +1,28 @@
+{
+  "slug": "united-kingdom",
+  "name": "United Kingdom", "the": true,
+  "native": "",
+  "lang": "en",
+  "mapId": "826",
+  "pin": [-1.8,53],
+  "intro": "Busy hubs in London, Oxford and Cambridge, a government testing institute, and no AI bill yet.",
+  "groups": [
+    {"name":"AI Safety London","place":"London and online","kind":"Community","about":"Meetups and online roundtables for researchers, engineers and policy people.","links":[{"label":"Website and Telegram","url":"https://aisafetylondon.com/"}]},
+    {"name":"London Initiative for Safe AI (LISA)","place":"London","kind":"Workspace","about":"A shared hub for safety organizations, programs and independent researchers.","links":[{"label":"Website","url":"https://www.safeai.org.uk/"}]},
+    {"name":"Oxford AI Safety Initiative (OAISI)","place":"Oxford","kind":"Student community","about":"Research roundtables, writing sprints and events, with a mailing list for newcomers.","links":[{"label":"Website","url":"https://oaisi.org/"}]},
+    {"name":"Cambridge AI Safety Hub (CAISH)","place":"Cambridge","kind":"Community","about":"Courses, socials and mentored research for students and professionals.","links":[{"label":"Website","url":"https://caish.org/"},{"label":"Events","url":"https://luma.com/caish"}]},
+    {"name":"PauseAI UK","place":"London, Cambridge, Leicester","kind":"Campaign","about":"Meetups, workshops and public campaigning. The London group has a WhatsApp community.","links":[{"label":"Website","url":"https://pauseai.uk/"},{"label":"London group","url":"https://pauseai.uk/london"}]}
+  ],
+  "policy": [
+    {"text":"A bill aimed at the most powerful AI models was expected in late 2024 and has been delayed since.","source":"RPC","url":"https://www.rpclegal.com/thinking/artificial-intelligence/ai-guide/part-1-uk-ai-regulation/"},
+    {"text":"In May 2026 the government announced a Regulating for Growth Bill, which would allow controlled trials under relaxed rules.","source":"RPC","url":"https://www.rpclegal.com/thinking/artificial-intelligence/ai-guide/part-1-uk-ai-regulation/"}
+  ],
+  "compute": [
+    {"text":"Five AI Growth Zones have been named: Culham, North East England, North Wales, South Wales and Lanarkshire.","source":"CMS","url":"https://cms.law/en/gbr/publication/uk-ai-opportunities-action-plan-2026-progress-report"},
+    {"text":"The national compute roadmap promises the AI Security Institute its own guaranteed share of public compute.","source":"UK government","url":"https://www.gov.uk/government/publications/uk-compute-roadmap/uk-compute-roadmap"}
+  ],
+  "diplomacy": [
+    {"text":"The UK hosted the first AI safety summit in 2023, which produced the Bletchley Declaration with 28 signatories.","source":"MeriTalk","url":"https://www.meritalk.com/?p=205342"},
+    {"text":"It also endorsed the New Delhi Declaration in February 2026.","source":"techUK","url":"https://www.techuk.org/resource/key-outcomes-from-the-2026-ai-impact-summit-with-techuk.html"}
+  ]
+}

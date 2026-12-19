@@ -1,0 +1,11 @@
+{
+  "domain": "internationalsafety.ai",
+  "name": "International Safety",
+  "repo": "",
+  "checked": "2026-12-19",
+  "online": [
+    {"name": "AI Alignment Slack", "about": "A large real-time community, with channels by topic and by place.", "link": {"label": "Get the current invite from AISafety.com", "url": "https://www.aisafety.com/communities"}},
+    {"name": "PauseAI Discord", "about": "Volunteers campaigning for a pause on frontier AI, with national and city groups.", "link": {"label": "Join through PauseAI", "url": "https://pauseai.info/action"}},
+    {"name": "LessWrong", "about": "The long-running forum for AI safety writing and research discussion.", "link": {"label": "Read and post on LessWrong", "url": "https://www.lesswrong.com/"}}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "taiwan",
+  "name": "Taiwan",
+  "native": "臺灣",
+  "lang": "zh-Hant",
+  "mapId": "158",
+  "pin": [121,23.8],
+  "intro": "A student-founded community in Taipei, a new framework law, and a central place in the AI chip supply chain.",
+  "groups": [
+    {"name":"NTU AI Safety","place":"Taipei","kind":"Student community","about":"Reading groups, workshops and speaker events on alignment, interpretability and governance. People from outside the university are welcome.","links":[{"label":"Join the Discord","url":"https://discord.gg/CUz4tWpggV"},{"label":"Website","url":"https://ntuais.org/"}]},
+    {"name":"Taiwan AI Center of Excellence","place":"Taipei","kind":"Research center","about":"Co-hosts the Advanced AI Safety Forum with National Taiwan University.","links":[{"label":"Website","url":"https://www.twaicoe.org/"}]}
+  ],
+  "policy": [
+    {"text":"The AI Basic Act took effect on 14 January 2026. It sets principles for government and puts no direct obligations on private companies.","source":"Chambers","url":"https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/taiwan/trends-and-developments"},
+    {"text":"A national AI strategy committee chaired by the premier was set up in March 2026 and first met on 23 June.","source":"IFLR","url":"https://iflr.com/article/2gnkw0xfly6yrt21vokcg/sponsored/from-principles-to-practice-ai-governance-in-taiwan"}
+  ],
+  "compute": [
+    {"text":"The national supercomputing center opened Nano4 to researchers, agencies and companies on 1 June 2026.","source":"HPCwire","url":"https://www.hpcwire.com/off-the-wire/taiwans-nchc-launches-nano4-ai-supercomputer-to-power-next-gen-ai-innovation/"},
+    {"text":"Nano4 sits in Tainan. Its H200 section has 220 nodes with eight GPUs each.","source":"Taipei Times","url":"https://www.taipeitimes.com/News/front/archives/2026/03/30/2003854696"}
+  ],
+  "diplomacy": [
+    {"text":"Taiwan does not appear in the published list of signatories to the February 2026 New Delhi Declaration on AI.","source":"India MEA","url":"https://www.mea.gov.in/bilateral-documents.htm?dtl/40809"},
+    {"text":"Its digital ministry has argued for turning the AI performance race into a race on safety.","source":"MODA","url":"https://moda.gov.tw/en/press/press-releases/8337"}
+  ]
+}

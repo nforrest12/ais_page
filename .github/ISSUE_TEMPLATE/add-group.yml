@@ -1,0 +1,30 @@
+name: Suggest a group
+description: Add a public AI safety group or organization
+title: "Add a group: "
+body:
+  - type: markdown
+    attributes:
+      value: This form is public. Please don't include anyone's private contact details.
+  - type: input
+    id: name
+    attributes: { label: Group name }
+    validations: { required: true }
+  - type: input
+    id: place
+    attributes: { label: Country and city }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Public link, description: "Website, or an invite link that is already public" }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes: { label: What does the group do? }
+    validations: { required: true }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: The group is open to new members and its organizers are happy to be listed
+          required: true

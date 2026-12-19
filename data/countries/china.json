@@ -1,0 +1,30 @@
+{
+  "slug": "china",
+  "name": "China",
+  "native": "中国",
+  "lang": "zh-Hans",
+  "mapId": "156",
+  "pin": [108,34.5],
+  "intro": "A growing set of labs, institutes and reading groups, alongside some of the most detailed AI rules anywhere.",
+  "groups": [
+    {"name":"Open Community for AI Safety China","place":"Beijing","kind":"Community","about":"Helps people study AI safety and shares material on Chinese social networks.","links":[{"label":"Website","url":"https://aisafety-cn.com/"}]},
+    {"name":"HK AI Safety Hub (HASH)","place":"Hong Kong","kind":"Community","about":"Seminars, socials and reading groups for researchers, professionals and policymakers.","links":[{"label":"Website","url":"https://www.hkaisafetyhub.org/"}]},
+    {"name":"HKU AI4Good","place":"Hong Kong","kind":"Student community","about":"University of Hong Kong student group studying the challenges of current and future AI.","links":[{"label":"Website","url":"https://ai4good-hku.github.io/"}]},
+    {"name":"Concordia AI","place":"Beijing","kind":"Organization","about":"Social enterprise working on AI safety and governance. Publishes the AI Safety in China newsletter.","links":[{"label":"Website","url":"https://concordia-ai.com/"},{"label":"Newsletter","url":"https://aisafetychina.substack.com/"}]},
+    {"name":"China AI Safety and Development Association","place":"Nationwide","kind":"Institute network","about":"Links existing research institutions and represents China in talks with other countries’ AI safety institutes.","links":[{"label":"Background from Carnegie","url":"https://carnegieendowment.org/research/2025/06/how-some-of-chinas-top-ai-thinkers-built-their-own-ai-safety-institute"}]}
+  ],
+  "policy": [
+    {"text":"There is no single AI law. The State Council’s 2026 work plan, issued on 12 May, includes AI legislation.","source":"DLA Piper","url":"https://intelligence.dlapiper.com/artificial-intelligence?c=CN"},
+    {"text":"An amended Cybersecurity Law has covered AI since 1 January 2026, the first national-level law to do so.","source":"Chambers","url":"https://chambers.com/practice-guides/guides/ai-intellectual-property-2026/china/trends-and-developments"},
+    {"text":"Providers have had to label AI-generated content since 1 September 2025.","source":"IAPP","url":"https://iapp.org/news/a/china-releases-ai-plus-plan-rolls-out-ai-labeling-law"}
+  ],
+  "compute": [
+    {"text":"China used about 26% of the world’s data-center electricity in 2025, second to the United States.","source":"Crypto Briefing, citing the Energy Institute","url":"https://cryptobriefing.com/us-data-center-power-demand-surge/"},
+    {"text":"Nvidia said in November 2026 that it had stopped selling H200 chips in China. New US rules also limit remote access through data centers abroad.","source":"Unite.AI","url":"https://www.unite.ai/nvidia-ends-h200-chip-sales-in-china-amid-tighter-export-rules/"}
+  ],
+  "diplomacy": [
+    {"text":"China published a Global AI Governance Action Plan in July 2025.","source":"Mayer Brown","url":"https://www.mayerbrown.com/en/insights/publications/2025/10/artificial-intelligence-a-brave-new-world-china-formulates-new-ai-global--governance-action-plan-and-issues-draft-ethics-rules-and-ai-labelling-rules"},
+    {"text":"In September 2026 China and the United States agreed to set up a channel for AI incidents.","source":"AP via PBS","url":"https://www.pbs.org/newshour/world/china-and-u-s-agree-to-establish-ai-safety-channel-and-continue-trade-and-military-talks"},
+    {"text":"The two leaders’ December meeting in Miami ended without an AI framework or timetable.","source":"Bruegel","url":"https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world"}
+  ]
+}
