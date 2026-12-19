@@ -1,7 +1,7 @@
 {
   "domain": "internationalsafety.ai",
   "name": "International Safety",
-  "repo": "",
+  "repo": "nforrest12/ais_page",
   "checked": "2026-12-19",
   "online": [
     {"name": "AI Alignment Slack", "about": "A large real-time community, with channels by topic and by place.", "link": {"label": "Get the current invite from AISafety.com", "url": "https://www.aisafety.com/communities"}},
