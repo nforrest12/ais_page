@@ -4,6 +4,9 @@ import { build } from 'esbuild';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('data/site.json');
+const bodies = read('data/bodies.json');
+const OUT = process.env.OUT || 'dist';
+const opt = process.env.OPTION || 'b';
 const countries = readdirSync('data/countries').filter(f => f.endsWith('.json'))
   .map(f => read(`data/countries/${f}`)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -34,12 +37,12 @@ const page = ({ title, description, root, path, body, script = '' }) => `<!docty
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="https://${site.domain}/${path}">
-<meta name="theme-color" content="#ffcf33">
+<meta name="theme-color" content="#009edb">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
 </head>
-<body>
+<body class="opt-${opt}">
 <a class="skip" href="#main">Skip to content</a>
 ${body}
 <footer class="foot wrap">
@@ -60,6 +63,12 @@ const addBox = (heading, title) => `
   </div>
 </section>`;
 
+const src = b => `<a class="src" href="${url(b.url)}" rel="noopener">${esc(b.source)}</a>`;
+const sidebar = `<aside class="side" aria-labelledby="side-h"><h2 id="side-h">Where international bodies stand</h2><ul>${bodies.map((b, i) => `<li><details name="body"${i ? '' : ' open'}><summary>${esc(b.name)}</summary><div class="body"><p>${esc(b.position)}</p><p>${esc(b.latest)} ${src(b)}</p></div></details></li>`).join('')}</ul></aside>`;
+const table = `<section class="bodies wrap" aria-labelledby="bodies-h"><h2 id="bodies-h">Where international bodies stand</h2><p class="intro">What each body wants, what force its work carries, and what happened most recently.</p><table><thead><tr><th scope="col">Body</th><th scope="col">Force</th><th scope="col">Position</th><th scope="col">Latest</th></tr></thead><tbody>${bodies.map(b => `<tr><th scope="row">${esc(b.name)}</th><td class="st">${esc(b.status)}</td><td class="po">${esc(b.position)}</td><td>${esc(b.latest)} ${src(b)}</td></tr>`).join('')}</tbody></table></section>`;
+const tabsTop = `<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="p-countries">Countries</button><button type="button" role="tab" aria-selected="false" aria-controls="p-bodies" data-bodies="1">International bodies</button></div>`;
+const bodyPanel = `<div id="p-bodies" role="tabpanel" hidden><ul class="blist">${bodies.map(b => `<li><button type="button" aria-expanded="false"${b.members ? ` data-members="${b.members}" data-view="${b.view}"` : ''}><b>${esc(b.name)}</b><span>${esc(b.status)}</span></button><div class="detail" hidden><p>${esc(b.position)}</p><p>${esc(b.latest)} ${src(b)}</p></div></li>`).join('')}</ul></div>`;
+
 const home = page({
   title: `${site.name}: AI safety groups by country`,
   description: 'Find public group chats and organizations for people interested in AI safety, organized by country.',
@@ -73,11 +82,13 @@ const home = page({
     <div class="pitch">
       <h1>Find AI safety groups in your country</h1>
       <p class="lede">A public directory of group chats and organizations for people who work on AI safety or want to. Each country page also covers local AI law, computing power and diplomacy.</p>
-      <nav aria-label="Countries">
+      ${opt === 'c' ? tabsTop : ''}
+      <nav aria-label="Countries" id="p-countries"${opt === 'c' ? ' role="tabpanel"' : ''}>
         <ul class="index">
           ${countries.map(c => `<li><a href="./${c.slug}/" data-slug="${c.slug}"><span class="n">${esc(c.name)}${c.native ? ` <span lang="${c.lang}" class="native">${esc(c.native)}</span>` : ''}</span><span class="c">${groupCount(c.groups.length)}</span></a></li>`).join('\n          ')}
         </ul>
       </nav>
+      ${opt === 'c' ? bodyPanel : ''}
     </div>
     <div class="globe" id="globe" hidden>
       <div class="stage">
@@ -92,8 +103,10 @@ const home = page({
         </div>
       </div>
     </div>
+    ${opt === 'a' ? sidebar : ''}
   </main>
 </div>
+${opt === 'b' ? table : ''}
 <section class="online wrap" aria-labelledby="online-h">
   <h2 id="online-h">No page for your country yet?</h2>
   <div>
@@ -145,15 +158,15 @@ const notFound = page({
   body: `<div class="hero small"><header class="top wrap"><a class="brand" href="/">${esc(site.name)}</a></header><main id="main" class="wrap title"><h1>There is no page here</h1><p class="lede">The country may not be listed yet. <a href="/">See all countries</a>.</p></main></div>`
 });
 
-rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist');
-writeFileSync('dist/index.html', home);
-writeFileSync('dist/404.html', notFound);
-for (const c of countries) { mkdirSync(`dist/${c.slug}`); writeFileSync(`dist/${c.slug}/index.html`, country(c)); }
-writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...countries.map(c => c.slug + '/')].map(p => `<url><loc>https://${site.domain}/${p}</loc></url>`).join('')}</urlset>\n`);
-copyFileSync('src/style.css', 'dist/style.css');
-copyFileSync('src/favicon.svg', 'dist/favicon.svg');
-copyFileSync('node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2', 'dist/font.woff2');
-await build({ entryPoints: ['src/globe.js'], bundle: true, minify: true, outfile: 'dist/globe.js', target: 'es2020', loader: { '.json': 'json' } });
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT);
+writeFileSync(OUT + '/index.html', home);
+writeFileSync(OUT + '/404.html', notFound);
+for (const c of countries) { mkdirSync(`${OUT}/${c.slug}`); writeFileSync(`${OUT}/${c.slug}/index.html`, country(c)); }
+writeFileSync(OUT + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
+writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...countries.map(c => c.slug + '/')].map(p => `<url><loc>https://${site.domain}/${p}</loc></url>`).join('')}</urlset>\n`);
+copyFileSync('src/style.css', OUT + '/style.css');
+copyFileSync('src/favicon.svg', OUT + '/favicon.svg');
+copyFileSync('node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2', OUT + '/font.woff2');
+await build({ entryPoints: ['src/globe.js'], bundle: true, minify: true, outfile: OUT + '/globe.js', target: 'es2020', loader: { '.json': 'json' } });
 console.log(`Built ${countries.length} country pages into dist/`);

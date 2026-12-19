@@ -21,6 +21,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const open = c => { location.href = `./${c.slug}/`; };
 
 let size = 0, active = null, frame = 0, moving = 0;
+let members = new Set();
 const START = [115, 22];
 let centre = still ? START : [-10, 24];
 
@@ -41,13 +42,13 @@ function draw() {
   ctx.clearRect(0, 0, size, size);
   const fill = (shape, colour) => { ctx.beginPath(); path(shape); ctx.fillStyle = colour; ctx.fill(); };
   const line = (shape, colour, width) => { ctx.beginPath(); path(shape); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke(); };
-  fill(sphere, '#1746c7');
+  fill(sphere, '#0b3d6e');
   line(grid, 'rgba(255,255,255,.16)', 1);
   for (const f of land) {
     const c = byMapId.get(f.id);
-    fill(f, c ? (c === active ? '#ffffff' : '#ffcf33') : '#8fb0f5');
+    fill(f, c ? (c === active ? '#ffe89a' : '#ffcf33') : members.has(f.id) ? '#ffffff' : '#aeb8c2');
   }
-  line(borders, '#1746c7', 0.8);
+  line(borders, '#0b3d6e', 0.8);
 
   // Labels: hide those on the far side, and drop a label (not its dot) if it would cover another.
   const taken = [];
@@ -61,7 +62,7 @@ function draw() {
     p.w ||= p.a.querySelector('span').offsetWidth;
     const left = x + p.w + 22 > size;
     const box = [left ? x - p.w - 16 : x - 8, y - 15, left ? x + 8 : x + p.w + 16, y + 15];
-    const clash = taken.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+    const clash = (members.size && p.c !== active) || taken.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
     p.a.classList.toggle('left', left);
     p.a.classList.toggle('bare', clash);
     p.a.classList.toggle('on', p.c === active);
@@ -159,3 +160,25 @@ new ResizeObserver(resize).observe(canvas.parentElement);
 document.fonts?.ready.then(() => { for (const p of pins) p.w = 0; redraw(); });
 resize();
 if (!still) turnTo(START, 2600);
+
+// Switch between countries and international bodies
+const tabs = [...document.querySelectorAll('.tabs button')];
+const panels = document.querySelectorAll('[role=tabpanel]');
+const bodyButtons = [...document.querySelectorAll('.blist button')];
+function openBody(b) {
+  for (const x of bodyButtons) {
+    const on = x === b;
+    x.setAttribute('aria-expanded', on);
+    x.nextElementSibling.hidden = !on;
+  }
+  members = new Set(b?.dataset.members ? b.dataset.members.split(',') : []);
+  if (b?.dataset.view) turnTo(b.dataset.view.split(',').map(Number));
+  status.textContent = members.size ? `Members of the ${b.querySelector('b').textContent} are in white. Yellow countries have a page.` : 'Drag to turn. Choose a yellow country to open its page.';
+  redraw();
+}
+for (const t of tabs) t.addEventListener('click', () => {
+  for (const x of tabs) x.setAttribute('aria-selected', x === t);
+  for (const p of panels) p.hidden = p.id !== t.getAttribute('aria-controls');
+  openBody(t.dataset.bodies ? bodyButtons[1] : null);
+});
+for (const b of bodyButtons) b.addEventListener('click', () => openBody(b.getAttribute('aria-expanded') === 'true' ? null : b));
